@@ -19,6 +19,7 @@ from app.routers import (
     quotes,
     search,
     tasks,
+    wardrobe,
     water,
     weather,
 )
@@ -38,3 +39,4 @@ api_router.include_router(water.router, prefix="/water", tags=["water"])
 api_router.include_router(weather.router, tags=["weather"])
 api_router.include_router(quotes.router, tags=["quotes"])
 api_router.include_router(search.router, tags=["search"])
+api_router.include_router(wardrobe.router, tags=["wardrobe"])

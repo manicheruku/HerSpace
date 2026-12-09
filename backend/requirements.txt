@@ -21,3 +21,8 @@ email-validator>=2.2,<3
 # --- Testing ---
 pytest>=8.3,<9
 httpx>=0.28,<1
+
+# --- Wardrobe (image processing + multipart uploads, all free/open-source) ---
+Pillow>=11,<13
+numpy>=2,<3
+python-multipart>=0.0.20

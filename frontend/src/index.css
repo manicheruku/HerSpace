@@ -39,6 +39,11 @@
   --color-ink-300: #a89fb8;
   --color-ink-100: #ece7f1;
 
+  /* ---- Paper tones (wardrobe journal) ---- */
+  --color-paper: #f8f1eb;
+  --color-paper-deep: #efe4dc;
+  --color-hairline: #e6d9d6;
+
   /* ---- Surfaces ---- */
   --color-surface: #fdf7fb;
   --color-card: #ffffff;
@@ -60,6 +65,8 @@
 
   /* ---- Typography ---- */
   --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  /* Editorial serif: wardrobe journal headings, captions and numerals. */
+  --font-editorial: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
 
   --text-xs: 0.75rem;

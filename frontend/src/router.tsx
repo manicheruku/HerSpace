@@ -18,6 +18,7 @@ import { NotesListPage } from "@/modules/notes/pages/NotesListPage";
 import { PlannerPage } from "@/modules/planner/PlannerPage";
 import { ProfilePage } from "@/modules/profile/ProfilePage";
 import { QuickAddPage } from "@/modules/quick-add/QuickAddPage";
+import { WardrobePage } from "@/modules/wardrobe/pages/WardrobePage";
 import { TodayPage } from "@/modules/today/pages/TodayPage";
 import { NotFoundPage } from "@/routes/NotFoundPage";
 import { AppShell } from "@/shared/components/AppShell";
@@ -79,6 +80,7 @@ export const router = createBrowserRouter([
           { path: "/goals/:id", element: <GoalDetailPage /> },
           { path: "/expenses", element: <ExpensesListPage /> },
           { path: "/expenses/:id", element: <ExpenseDetailPage /> },
+          { path: "/wardrobe", element: <WardrobePage /> },
           { path: "/profile", element: <ProfilePage /> },
           { path: "/quick-add", element: <QuickAddPage /> },
         ],

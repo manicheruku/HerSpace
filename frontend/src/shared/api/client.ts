@@ -29,21 +29,28 @@ export class ApiError extends Error {
   }
 }
 
-type RequestOptions = Omit<RequestInit, "body"> & { body?: unknown };
+type RequestOptions = Omit<RequestInit, "body"> & {
+  body?: unknown;
+  /** Set to "blob" to receive binary data (e.g. authenticated images). */
+  responseType?: "json" | "blob";
+};
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { body, headers, ...rest } = options;
+  const { body, headers, responseType: _responseType, ...rest } = options;
 
   const token = readToken();
+
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
 
   const response = await fetch(`${BASE_URL}${path}`, {
     ...rest,
     headers: {
-      "Content-Type": "application/json",
+      // For FormData the browser must set the multipart boundary itself.
+      ...(isForm ? {} : { "Content-Type": "application/json" }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
   });
 
   if (!response.ok) {
@@ -59,6 +66,10 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   if (response.status === 204) {
     return undefined as T;
+  }
+
+  if (options.responseType === "blob") {
+    return (await response.blob()) as T;
   }
 
   return (await response.json()) as T;

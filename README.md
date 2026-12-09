@@ -38,6 +38,19 @@ HerSpace/
         └── routes/        top-level routes
 ```
 
+## My Wardrobe
+
+A digital closet that ranks outfit combinations from the clothes she owns, using local open-source vision models
+(FashionCLIP + SegFormer, CPU, no API keys). See [docs/WARDROBE_AI.md](docs/WARDROBE_AI.md) for exactly what is AI,
+how the 0-100 compatibility score is computed, how it was validated, and the limitations.
+
+- **Upload** a single piece, or a photo of a person: the top and bottom are split out and reviewed separately.
+- **Ideas / Today** rank every top x bottom combination with a score, a factor breakdown and a grounded explanation.
+- Works without the AI packages too (manual review, colour/style/pattern ranking), but says so.
+
+After pulling: `pip install -r requirements.txt`, `alembic upgrade head`, and for the AI features install
+[`requirements-ai.txt`](backend/requirements-ai.txt) (CPU PyTorch + Transformers; ~700 MB of models download on first use).
+
 ## Getting started
 
 ### Backend

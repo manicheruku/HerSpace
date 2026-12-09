@@ -49,6 +49,24 @@ class Settings(BaseSettings):
     )
     weather_cache_ttl_seconds: int = 600
 
+    # Wardrobe AI (all open-source, local, CPU). See docs/WARDROBE_AI.md.
+    wardrobe_ai_enabled: bool = True
+    wardrobe_clip_model: str = "patrickjohncyh/fashion-clip"
+    wardrobe_seg_model: str = "mattmdjaga/segformer_b2_clothes"
+    wardrobe_torch_threads: int = 4
+    # Initial scoring weights (renormalised to sum to 1). Override with e.g.
+    # WARDROBE_SCORE_WEIGHTS='{"color":0.3,"visual":0.25,"style":0.2,"pattern":0.15,"occasion":0.1}'
+    wardrobe_score_weights: dict[str, float] = {
+        "color": 0.30,
+        "visual": 0.25,
+        "style": 0.20,
+        "pattern": 0.15,
+        "occasion": 0.10,
+    }
+    # Max score points the personal adjustments can add/remove (0-100 scale).
+    wardrobe_preference_points: float = 5.0
+    wardrobe_repetition_points: float = 15.0
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def _split_cors_origins(cls, value: object) -> object:

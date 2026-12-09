@@ -7,6 +7,7 @@ export type ModuleId =
   | "journal"
   | "notes"
   | "memories"
+  | "wardrobe"
   | "goals"
   | "expenses";
 

@@ -5,6 +5,7 @@ import { PullToRefresh } from "@/components/ui";
 import { DailyMessageCard } from "@/modules/today/components/DailyMessageCard";
 import { GreetingCard } from "@/modules/today/components/GreetingCard";
 import { MoodCard } from "@/modules/today/components/MoodCard";
+import { TodaysLookCard } from "@/modules/today/components/TodaysLookCard";
 import { TaskCard } from "@/modules/today/components/TaskCard";
 import { WaterCard } from "@/modules/today/components/WaterCard";
 import { WeatherCard } from "@/modules/today/components/WeatherCard";
@@ -32,6 +33,7 @@ export function TodayPage() {
   const cards = [
     GreetingCard,
     WeatherCard,
+    TodaysLookCard,
     TaskCard,
     WaterCard,
     MoodCard,

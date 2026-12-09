@@ -116,6 +116,19 @@ export const MODULE_CATALOG: ModuleConfig[] = [
     quickAddLabel: "Add memory",
     quickAddPlaceholder: "Describe a moment…",
   },
+  {
+    id: "wardrobe",
+    name: "My Wardrobe",
+    description: "Your own clothes, styled for you every day.",
+    icon: "👗",
+    section: "personal",
+    route: "/wardrobe",
+    implemented: true,
+    gradient: "from-lilac-100 to-blossom-100",
+    quickAdd: false,
+    quickAddLabel: "Add a piece",
+    quickAddPlaceholder: "",
+  },
 
   // ── Growth ────────────────────────────────────────────────────────────────
   {

@@ -15,6 +15,7 @@ import { fetchMemorySummary } from "@/modules/memories/services/memories.api";
 import { fetchHabitSummary } from "@/modules/habits/services/habits.api";
 import { fetchGoalSummary } from "@/modules/goals/services/goals.api";
 import { fetchExpenseSummary } from "@/modules/expenses/services/expenses.api";
+import { fetchSummary as fetchWardrobeSummary } from "@/modules/wardrobe/services/wardrobe.api";
 import { formatCents } from "@/modules/expenses/utils/expenses.format";
 
 /** Resolve to an ISO timestamp `hours` in the past. */
@@ -81,6 +82,10 @@ const MOCK_MODULE_DATA: Record<ModuleId, ModuleData> = {
     ],
     lastUpdated: hoursAgo(8),
   },
+  wardrobe: {
+    stats: [{ value: "0", label: "pieces" }],
+    lastUpdated: null,
+  },
   expenses: {
     stats: [
       { value: "$420", label: "this month" },
@@ -100,7 +105,7 @@ async function fetchLiveOverrides(): Promise<Partial<Record<ModuleId, Partial<Ex
   const overrides: Partial<Record<ModuleId, Partial<ExploreModule>>> = {};
 
   // Each source is isolated so one failing module never breaks the others.
-  const [journalResult, notesResult, memoriesResult, habitsResult, goalsResult, expensesResult] =
+  const [journalResult, notesResult, memoriesResult, habitsResult, goalsResult, expensesResult, wardrobeResult] =
     await Promise.allSettled([
     fetchJournalSummary(),
     fetchNoteSummary(),
@@ -108,6 +113,7 @@ async function fetchLiveOverrides(): Promise<Partial<Record<ModuleId, Partial<Ex
     fetchHabitSummary(),
     fetchGoalSummary(),
     fetchExpenseSummary(),
+    fetchWardrobeSummary(),
   ]);
 
   if (journalResult.status === "fulfilled") {
@@ -200,6 +206,18 @@ async function fetchLiveOverrides(): Promise<Partial<Record<ModuleId, Partial<Ex
       description: expenses.latestTitle
         ? `Latest: ${expenses.latestTitle}`
         : "Track spending gently, without the stress.",
+    };
+  }
+
+  if (wardrobeResult.status === "fulfilled") {
+    const w = wardrobeResult.value;
+    overrides.wardrobe = {
+      stats: [
+        { value: String(w.itemCount), label: w.itemCount === 1 ? "piece" : "pieces" },
+        { value: String(w.favoriteCount), label: "favourites" },
+      ],
+      lastUpdated: w.lastAdded,
+      description: w.wornToday ? "Today's look is in your diary." : "Your own clothes, styled for you every day.",
     };
   }
 

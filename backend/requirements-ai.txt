@@ -1,0 +1,14 @@
+# Optional: local AI vision for My Wardrobe (FashionCLIP + SegFormer clothes).
+# Runs on CPU, needs no API key and no paid service. Without these packages the app
+# still works: uploads fall back to manual review and ranking skips the image-model factor.
+#
+# Install the CPU build of PyTorch first (about 200 MB, avoids the multi-GB CUDA wheel):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Then:
+#   pip install -r requirements-ai.txt
+#
+# The models themselves (~580 MB FashionCLIP + ~105 MB SegFormer) download once from
+# Hugging Face on first use into ~/.cache/huggingface. Pre-fetch them with:
+#   python -m app.wardrobe.vision.download
+transformers>=4.45,<6
+safetensors>=0.4
